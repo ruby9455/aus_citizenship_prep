@@ -1,0 +1,15 @@
+[project]
+name = "citizenship-prep"
+version = "0.1.0"
+description = "Flashcards, quiz and practice test for the Australian citizenship test"
+authors = [
+    { name = "Ruby Chan", email = "64198767+ruby9455@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.162.0",
+    "uvicorn>=0.54.0",
+]
+
+[tool.uv]
+package = false

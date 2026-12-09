@@ -1,0 +1,97 @@
+{
+ "nsw-opera-house": {
+  "artist": "BAVhah",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_2026.jpg"
+ },
+ "nsw-harbour-bridge": {
+  "artist": "Servite et contribuere",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge-16_October_2025.jpg"
+ },
+ "vic-mcg": {
+  "artist": "Flickerd",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2017_AFL_Grand_Final_panorama_during_national_anthem.jpg"
+ },
+ "vic-12-apostles": {
+  "artist": "Michael J Fromholtz",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Twelve_Apostles_2011.jpg"
+ },
+ "vic-royal-exhibition": {
+  "artist": "Photograph taken by Diliff and straightened by Ian Fieggen",
+  "license": "CC BY 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Royal_exhibition_building_tulips_straight.jpg"
+ },
+ "qld-great-barrier-reef": {
+  "artist": "Alphasauce",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Heart_Reef_and_Lagoon_Great_Barrier_Reef.jpg"
+ },
+ "wa-ningaloo": {
+  "artist": "W. Bulach",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:00_1870_Ningaloo_Reef_-_Westaustralien.jpg"
+ },
+ "wa-margaret-river": {
+  "artist": "Mark Pegrum",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gralyn_Winery,_Margaret_River,_Australia.jpg"
+ },
+ "wa-kimberley": {
+  "artist": "W. Bulach",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Bungle_Bungle_Nationalpark_(Kimberleys_-_Australien).jpg"
+ },
+ "sa-barossa": {
+  "artist": "Louis Roving",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Barossa_Valley_South_Australia.jpg"
+ },
+ "sa-flinders-ranges": {
+  "artist": "Matthew Summerton",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flinders_Ranges_SA_5434,_Australia_-_panoramio_(21).jpg"
+ },
+ "tas-cradle-mountain": {
+  "artist": "Bjørn Christian Tørrissen",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_Behind_Dove_Lake.jpg"
+ },
+ "tas-port-arthur": {
+  "artist": "Martybugs at en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PortArthurPenitentiary.jpg"
+ },
+ "tas-bay-of-fires": {
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bay_of_Fires-15.jpg"
+ },
+ "nt-uluru": {
+  "artist": "Ek2030372672",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ULURU.jpg"
+ },
+ "nt-kata-tjuta": {
+  "artist": "Tourism NT",
+  "license": "Attribution",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_Kata_Tjuta_olgas4799.jpg"
+ },
+ "nt-kings-canyon": {
+  "artist": "Zoharby",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kings_Canyon_NT_view.jpg"
+ },
+ "act-parliament-house": {
+  "artist": "Thennicke",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Parliament_House_at_dusk,_Canberra_ACT.jpg"
+ },
+ "act-high-court": {
+  "artist": "Chris Olszewski",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:High_Court_of_Australia_building,_Canberra_03.jpg"
+ }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00843d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Citizenship">
+  <title>Citizenship Prep</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇦🇺</text></svg>">
+  <link rel="stylesheet" href="static/styles.css?v=21">
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav" id="nav">
+      <div class="brand">🇦🇺 <span>Citizenship Prep</span></div>
+      <button data-view="home"><span class="ico">🏠</span><span>Home</span></button>
+      <button data-view="cards"><span class="ico">🃏</span><span>Cards</span></button>
+      <button data-view="quiz"><span class="ico">❓</span><span>Quiz</span></button>
+      <button data-view="test"><span class="ico">📝</span><span>Test</span></button>
+      <button data-view="study"><span class="ico">📖</span><span>Study</span></button>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <h1 id="title">Home</h1>
+        <button class="profile-chip" id="profileChip" title="Switch profile">
+          <span id="syncDot" class="dot"></span><span id="profileName">—</span>
+        </button>
+      </header>
+      <main id="view" class="view"></main>
+      <footer class="site-footer">
+        Study content from <a href="https://immi.homeaffairs.gov.au/citizenship/test-and-interview/prepare-for-test" target="_blank" rel="noopener"><i>Australian Citizenship: Our Common Bond</i></a>
+        © Commonwealth of Australia, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+        Landmark photos from Wikimedia Commons. <button type="button" class="linklike" id="creditsBtn">Photo credits</button>
+        <br>Not an official Home Affairs product.<span id="lastUpdated"></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="profileModal" hidden>
+    <form class="modal-card" id="profileForm">
+      <h2>Who's studying?</h2>
+      <p>Pick a profile name. Use the <b>same name on every device</b> (phone, iPad, laptop) and your progress follows you.</p>
+      <input id="profileInput" autocomplete="off" autocapitalize="none" spellcheck="false"
+             placeholder="for example: alex" maxlength="40" required>
+      <p class="hint">2–40 characters: letters, numbers, - or _</p>
+      <p class="error" id="profileError"></p>
+      <button class="btn primary block" type="submit">Continue</button>
+    </form>
+  </div>
+
+  <div class="modal" id="backupModal" hidden>
+    <div class="modal-card">
+      <h2>Your progress</h2>
+      <p>Your progress is saved in this browser on this device only. Nothing is sent anywhere.</p>
+      <p>To continue on another device, save a backup file here and restore it there.</p>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="exportBtn">⬇ Save backup</button>
+        <label class="btn">⬆ Restore backup<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+      </div>
+      <p class="hint" id="backupMsg"></p>
+      <button class="btn block" type="button" id="backupClose" style="margin-top:12px">Close</button>
+    </div>
+  </div>
+
+  <div class="modal" id="creditsModal" hidden>
+    <div class="modal-card credits-card">
+      <h2>Credits</h2>
+      <div id="creditsBody"></div>
+      <button class="btn primary block" type="button" id="creditsClose">Close</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption>
+      <a id="lightboxCredit" class="lightbox-credit" target="_blank" rel="noopener" hidden></a></figure>
+    <p class="lightbox-hint">Tap anywhere to close</p>
+  </div>
+
+  <script src="static/app.js?v=21"></script>
+</body>
+</html>
