@@ -175,6 +175,19 @@ $("#importFile").addEventListener("change", async (e) => {
   }
 });
 
+/* ====================================================================== storage notice (static site) */
+if (STATIC) {
+  $("#storageNotice").hidden = false;
+  $("#clearProgressBtn").addEventListener("click", () => {
+    if (!confirm("Clear all progress saved in this browser? This cannot be undone.")) return;
+    try { localStorage.removeItem(cacheKey()); } catch {}
+    P = freshProgress();
+    ui.flipped = false;
+    render();
+    alert("Progress cleared.");
+  });
+}
+
 /* ====================================================================== helpers */
 const cardById = (id) => C.flashcards.find((c) => c.id === id);
 const qById = (id) => C.questions.find((q) => q.id === id);
@@ -615,6 +628,7 @@ const ACT = {
     const ok = Q.choice === q.answer;
     if (ok) Q.score++; else Q.missed.push({ id: q.id, choice: Q.choice });
     recordAnswer(q.id, ok); save(); render();
+    $(".feedback")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); // keep the result above the pinned bar
   },
   quizNext: () => { const Q = P.quiz; Q.i++; Q.answered = false; Q.choice = Q.selected = null; save(); render(); window.scrollTo(0, 0); },
   quizQuit: () => {
