@@ -20,6 +20,7 @@ const ui = {             // per-device UI state (not synced)
   material: "book",
   cardsDone: new Set(),   // "include known" mode: cards finished this round
   query: "",
+  filtersOpen: false,     // flashcard filter sheet
 };
 const materialCache = {};
 
@@ -236,11 +237,22 @@ VIEWS.home = () => {
     const qs = C.questions.filter((q) => q.part === p && P.qstats[q.id]);
     const r = qs.filter((q) => P.qstats[q.id].last).length;
     return `<div class="part-row">
-      <div class="top"><b>${esc(p)}</b><span class="muted">${k}/${cards.length} cards · ${qs.length ? pct(r, qs.length) + "% correct" : "no answers yet"}</span></div>
-      ${progressBar(k, cards.length)}</div>`;
+      <div class="top"><b>${esc(p)}</b></div>
+      ${progressBar(k, cards.length)}
+      <div class="sub muted">${k}/${cards.length} cards · ${qs.length ? pct(r, qs.length) + "% correct" : "no answers yet"}</div></div>`;
   }).join("");
 
   return `
+    <div class="card-box">
+      <h3>Pick up where you left off</h3>
+      <div class="btn-row">
+        ${P.quiz ? `<button class="btn gold" data-act="go" data-view="quiz">${P.quiz.i >= P.quiz.ids.length ? "▶ See quiz results" : `▶ Resume quiz (${P.quiz.i + 1}/${P.quiz.ids.length})`}</button>` : ""}
+        ${P.test && !P.test.submitted ? `<button class="btn gold" data-act="go" data-view="test">▶ Resume practice test</button>` : ""}
+        <button class="btn primary" data-act="go" data-view="cards">🃏 Flashcards</button>
+        <button class="btn" data-act="quizMistakes" ${mistakes ? "" : "disabled"}>🔁 Redo ${mistakes} mistake${mistakes === 1 ? "" : "s"}</button>
+        <button class="btn" data-act="go" data-view="test">📝 Practice test</button>
+      </div>
+    </div>
     <div class="stats">
       <div class="stat"><div class="num">${known}/${C.flashcards.length}</div><div class="lbl">Flashcards known</div></div>
       <div class="stat"><div class="num">${attempted.length}/${C.questions.length}</div><div class="lbl">Questions tried</div></div>
@@ -253,16 +265,6 @@ VIEWS.home = () => {
         const k = d.ids.filter((id) => P.cards[id]?.known).length;
         return `<button class="btn deck-btn" data-act="openDeck" data-deck="${d.key}"><span>${esc(d.title)}</span><span class="muted small">${k}/${d.ids.length} known</span></button>`;
       }).join("")}</div></div>
-    <div class="card-box">
-      <h3>Keep going</h3>
-      <div class="btn-row">
-        ${P.quiz ? `<button class="btn gold" data-act="go" data-view="quiz">▶ Resume quiz (${P.quiz.i + 1}/${P.quiz.ids.length})</button>` : ""}
-        ${P.test && !P.test.submitted ? `<button class="btn gold" data-act="go" data-view="test">▶ Resume practice test</button>` : ""}
-        <button class="btn primary" data-act="go" data-view="cards">🃏 Flashcards</button>
-        <button class="btn" data-act="quizMistakes" ${mistakes ? "" : "disabled"}>🔁 Redo ${mistakes} mistake${mistakes === 1 ? "" : "s"}</button>
-        <button class="btn" data-act="go" data-view="test">📝 Practice test</button>
-      </div>
-    </div>
     <p class="muted small center">${STATIC
       ? `Progress is saved in this browser only. To move it to another device, tap <b>💾 Backup</b> at the top.`
       : `Progress is saved to profile <b>${esc(profile)}</b>. Open this app on any device with the same name to continue.`}</p>`;
@@ -306,13 +308,24 @@ VIEWS.cards = () => {
   const known = selection.filter((c) => P.cards[c.id]?.known).length;
   const deck = cardDeck();
   const done = total - deck.length;
-  const deckChips = deckChipsHTML(P.cardDeckKey, "cardDeckPick");
-  const head = `${deckChips}${P.cardDeckKey ? "" : chipsHTML(parts, "cardPart")}
-    <label class="switch"><input type="checkbox" data-change="cardIncludeKnown" ${P.cardIncludeKnown ? "checked" : ""}>
-      <span>Include cards I've marked “Got it”</span></label>
-    <div class="top small muted">${P.cardIncludeKnown
-      ? `Card ${Math.min(done + 1, total)} of ${total} · ${known} marked “Got it”`
-      : `Known ${known}/${total} · ${deck.length} left`}</div>${progressBar(P.cardIncludeKnown ? done : known, total)}`;
+  const deckObj = P.cardDeckKey && deckByKey(P.cardDeckKey);
+  const scope = deckObj ? deckObj.title : parts.length === C.parts.length ? "📚 All parts" : "📚 " + parts.map(shortPart).join(", ");
+  const head = `<details class="filters" ${ui.filtersOpen ? "open" : ""}>
+      <summary><span class="f-label">${esc(scope)}</span>${P.cardIncludeKnown ? '<span class="f-tag">+ known</span>' : ""}<span class="chev" aria-hidden="true"></span></summary>
+      <div class="filters-body">
+        ${deckChipsHTML(P.cardDeckKey, "cardDeckPick")}
+        ${P.cardDeckKey ? "" : chipsHTML(parts, "cardPart")}
+        <label class="switch"><input type="checkbox" data-change="cardIncludeKnown" ${P.cardIncludeKnown ? "checked" : ""}>
+          <span>Include cards I've marked “Got it”</span></label>
+        <div class="btn-row">
+          <button class="btn" data-act="cardShuffle">🔀 Shuffle</button>
+          <button class="btn" data-act="cardReset">↺ Reset these cards</button>
+        </div>
+      </div>
+    </details>
+    <div class="prog-line small muted"><span>${P.cardIncludeKnown
+      ? `Card ${Math.min(done + 1, total)} of ${total}`
+      : `${deck.length} left`}</span><span>${known}/${total} known</span></div>${progressBar(P.cardIncludeKnown ? done : known, total)}`;
 
   if (!deck.length) {
     return P.cardIncludeKnown
@@ -332,23 +345,18 @@ VIEWS.cards = () => {
   return `${head}
     <div class="flash ${ui.flipped ? "flipped" : ""}" id="flash" data-act="flip">
       <div class="flash-inner">
-        <div class="flash-face flash-front"><div class="tag">${esc(shortPart(c.part))}${isKnown ? " · ✓ Got it" : ""}</div><div>${esc(c.front)}</div><div class="tap">Tap to flip</div></div>
-        <div class="flash-face flash-back"><div class="tag">Answer</div>${figs(c.images)}<div>${esc(c.back)}</div></div>
+        <div class="flash-face flash-front"><div class="tag">${esc(shortPart(c.part))}${isKnown ? " · ✓ Got it" : ""}</div><div class="flash-text">${esc(c.front)}</div><div class="tap">Tap to flip</div></div>
+        <div class="flash-face flash-back"><div class="tag">Answer</div>${figs(c.images)}<div class="flash-text">${esc(c.back)}</div><div class="tap swipe-hint">← Again · Got it →</div></div>
       </div>
     </div>
-    <div id="cardCtl">${cardControls()}</div>
-    <p class="muted small kbd-hint">Keyboard: Space = flip · → = got it · ← = review again</p>
-    <p class="muted small center swipe-hint">On a touch screen, swipe the flipped card right for “got it” or left for “again”.</p>
-    <div class="btn-row" style="margin-top:8px">
-      <button class="btn" data-act="cardShuffle">🔀 Shuffle</button>
-      <button class="btn" data-act="cardReset">↺ Reset these cards</button>
-    </div>`;
+    <div class="action-bar" id="cardCtl">${cardControls()}</div>
+    <p class="muted small kbd-hint">Keyboard: Space = flip · → = got it · ← = review again</p>`;
 };
 
 function cardControls() {
   return ui.flipped
-    ? `<div class="btn-row"><button class="btn" data-act="cardAgain">🔁 Review again</button><button class="btn primary" data-act="cardKnown">✅ Got it</button></div>`
-    : `<button class="btn primary block" data-act="flip">Show answer</button>`;
+    ? `<div class="btn-row"><button class="btn lg" data-act="cardAgain">🔁 Again</button><button class="btn lg primary" data-act="cardKnown">✅ Got it</button></div>`
+    : `<button class="btn lg primary block" data-act="flip">Show answer</button>`;
 }
 
 /* ---------- quiz ---------- */
@@ -433,7 +441,8 @@ VIEWS.quiz = () => {
   if (!Q.answered) syncOpts(Q, q);
   const opts = Q.opts[q.id];
   const correct = Q.choice === q.answer;
-  return `<div class="small muted">Question ${Q.i + 1} of ${Q.ids.length} · Score ${Q.score}</div>
+  return `<div class="prog-line small muted"><span>Question ${Q.i + 1} of ${Q.ids.length} · Score ${Q.score}</span>
+      <button class="linklike" data-act="quizQuit">End quiz</button></div>
     ${progressBar(Q.i, Q.ids.length)}
     <div class="card-box">
       <div class="small muted">${esc(q.part)}</div>
@@ -442,10 +451,12 @@ VIEWS.quiz = () => {
       ${Q.answered
         ? `<div class="feedback ${correct ? "ok" : "bad"}">${correct ? "✅ Correct!" : `❌ Not quite. Answer: ${esc(q.answer)}`}
             ${q.explanation ? `<div class="explain">${esc(q.explanation)}</div>` : ""}</div>
-           ${figs(q.images, "quiz-figs")}
-           <div class="btn-row"><button class="btn" data-act="quizQuit">End quiz</button><button class="btn primary" data-act="quizNext">Next →</button></div>`
-        : `<div class="btn-row"><button class="btn" data-act="quizQuit">End quiz</button><button class="btn primary" data-act="quizCheck" ${Q.selected == null ? "disabled" : ""}>Check answer</button></div>`}
-    </div>`;
+           ${figs(q.images, "quiz-figs")}`
+        : ""}
+    </div>
+    <div class="action-bar">${Q.answered
+      ? `<button class="btn lg primary block" data-act="quizNext">${Q.i + 1 >= Q.ids.length ? "See results" : "Next question →"}</button>`
+      : `<button class="btn lg primary block" data-act="quizCheck" ${Q.selected == null ? "disabled" : ""}>Check answer</button>`}</div>`;
 };
 
 /* ---------- practice test ---------- */
@@ -487,9 +498,9 @@ VIEWS.test = () => {
       ${T.submitted && q.explanation && T.answers[q.id] !== q.answer ? `<p class="muted small">${esc(q.explanation)}</p>` : ""}
     </div>`).join("")}
   </div>
-  ${T.submitted ? `<button class="btn primary block" data-act="testNew">New practice test</button>` : `<div class="sticky-submit">
-    <div class="btn-row"><button class="btn" data-act="testQuit">Discard</button>
-    <button class="btn primary" data-act="testSubmit">Submit (${answered}/20 answered)</button></div></div>`}
+  ${T.submitted ? `<button class="btn primary block" data-act="testNew">New practice test</button>` : `<div class="action-bar">
+    <div class="prog-line small muted"><span>${answered} of 20 answered</span><button class="linklike" data-act="testQuit">Discard</button></div>${progressBar(answered, 20)}
+    <button class="btn lg primary block" data-act="testSubmit">Submit test</button></div>`}
   ${history}`;
 };
 
@@ -637,7 +648,10 @@ const ACT = {
     P.tests.push({ at: Date.now(), score, values, passed: values === 5 && score >= 15 });
     save(); render(); window.scrollTo(0, 0);
   },
-  testQuit: () => { P.test = null; save(); render(); },
+  testQuit: () => {
+    if (Object.keys(P.test.answers).length && !P.test.submitted && !confirm("Discard this test and your answers?")) return;
+    P.test = null; save(); render();
+  },
   testNew: () => { P.test = null; save(); ACT.testStart(); },
 };
 
@@ -660,16 +674,36 @@ view.addEventListener("click", (e) => {
 view.addEventListener("change", (e) => { const f = CHANGE[e.target.dataset.change]; if (f) f(e.target); });
 view.addEventListener("input", (e) => { const f = INPUT[e.target.dataset.input]; if (f) f(e.target); });
 
-// swipe on flashcards
-let touchX = null;
-view.addEventListener("touchstart", (e) => { if (e.target.closest("#flash")) touchX = e.touches[0].clientX; }, { passive: true });
+// swipe on flashcards: the flipped card follows your finger and tints green (got it) or amber (again)
+let touch = null;
+const flashEl = () => $("#flash");
+function dragCard(dx) {
+  const f = flashEl(); if (!f) return;
+  f.style.setProperty("--dx", dx + "px");
+  f.style.setProperty("--rot", (dx / 24).toFixed(1) + "deg");
+  f.classList.toggle("drag-ok", dx > 40);
+  f.classList.toggle("drag-again", dx < -40);
+}
+function resetDrag() { const f = flashEl(); if (f) { f.classList.remove("dragging", "drag-ok", "drag-again"); f.style.removeProperty("--dx"); f.style.removeProperty("--rot"); } }
+view.addEventListener("touchstart", (e) => {
+  if (e.target.closest("#flash") && ui.flipped) touch = { x: e.touches[0].clientX, y: e.touches[0].clientY, drag: false };
+}, { passive: true });
+view.addEventListener("touchmove", (e) => {
+  if (!touch) return;
+  const dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
+  if (!touch.drag && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) { touch.drag = true; flashEl()?.classList.add("dragging"); }
+  if (touch.drag) dragCard(dx);
+}, { passive: true });
 view.addEventListener("touchend", (e) => {
-  if (touchX == null) return;
-  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
-  if (!ui.flipped || Math.abs(dx) < 60) return;
-  e.preventDefault();
+  if (!touch) return;
+  const dx = e.changedTouches[0].clientX - touch.x, was = touch.drag; touch = null;
+  if (!was) return;
+  e.preventDefault(); // a swipe must not also count as a tap that flips the card
+  if (Math.abs(dx) < 80) { resetDrag(); return; }
   dx > 0 ? ACT.cardKnown() : ACT.cardAgain();
 });
+view.addEventListener("touchcancel", () => { touch = null; resetDrag(); });
+view.addEventListener("toggle", (e) => { if (e.target.classList?.contains("filters")) ui.filtersOpen = e.target.open; }, true);
 
 // keyboard on flashcards
 document.addEventListener("keydown", (e) => {
