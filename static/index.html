@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Citizenship">
   <title>Citizenship Prep</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇦🇺</text></svg>">
-  <link rel="stylesheet" href="static/styles.css?v=27">
+  <link rel="stylesheet" href="static/styles.css?v=28">
 </head>
 <body>
   <div class="shell">
@@ -33,9 +33,16 @@
         <summary><span>💾 Your progress is saved on this device only</span></summary>
         <div class="notice-body">
           <p>This app keeps your progress in your browser's <b>local storage</b> (similar to cookies, but it is never sent anywhere). There is no account and no server.</p>
-          <p><b>Valid until:</b> there is no expiry date, so it stays until you clear it. It is lost if you clear your browser data, use a private/incognito/InPrivate window, or turn on "clear data when closing" (Chrome and Edge settings). Safari may also delete it after about 7 days without a visit.</p>
-          <p><b>Where it works:</b> Chrome, Edge, Safari, Firefox and Samsung Internet. Each browser keeps its own copy, so progress made in one will not show in another.</p>
-          <p><b>To clear it:</b> tap the button below, or clear this site's data in your browser: Chrome and Edge, Settings → Privacy → Delete/Clear browsing data → Cookies and site data. Save a backup first (tap Backup at the top) if you want to keep it.</p>
+          <p><b>Valid until:</b> there is no expiry date. It stays until you clear it. It is lost if you clear your browser data, study in a private/incognito/InPrivate window, or turn on "clear data when closing" in Chrome or Edge. Safari may also delete it after about 7 days without a visit.</p>
+          <p><b>Each browser keeps its own copy.</b> Progress made in Chrome will not show in Edge, Safari or Samsung Internet, or on another device. Use Backup (top right) to move it across.</p>
+          <p><b>To clear it:</b> tap the button below, or clear this site's data in your browser:</p>
+          <ul>
+            <li>Chrome: Settings → Privacy → Delete browsing data → Cookies and site data</li>
+            <li>Edge: Settings → Privacy, search, and services → Clear browsing data → Cookies and other site data</li>
+            <li>Samsung Internet: Settings → Delete browsing data → Cookies and site data</li>
+            <li>Safari: Settings → Safari → Advanced → Website Data (remove this site)</li>
+          </ul>
+          <p>Save a backup first if you want to keep your progress.</p>
           <button class="btn danger" type="button" id="clearProgressBtn">Clear my progress</button>
         </div>
       </details>
@@ -89,6 +96,6 @@
     <p class="lightbox-hint">Tap anywhere to close</p>
   </div>
 
-  <script src="static/app.js?v=27"></script>
+  <script src="static/app.js?v=28"></script>
 </body>
 </html>
