@@ -182,7 +182,6 @@ if (STATIC) {
     chrome: { name: "Chrome", keep: "No expiry date. Kept until you clear it.", lost: 'Lost if you clear browsing data, use an Incognito tab, or turn on "Clear cookies and site data when you close all windows".', clear: "Settings → Privacy → Delete browsing data → Cookies and site data." },
     edge: { name: "Edge", keep: "No expiry date. Kept until you clear it.", lost: 'Lost if you clear browsing data, use an InPrivate window, or turn on "Clear browsing data on close" for cookies and site data.', clear: "Settings → Privacy, search, and services → Clear browsing data → Cookies and other site data." },
     safari: { name: "Safari", keep: "Stricter: if you do not open this site for about 7 days of using Safari, Safari may delete it. Adding this page to your Home Screen avoids that.", lost: "Also lost if you clear website data or use a Private tab.", clear: "Settings → Safari → Advanced → Website Data, then remove this site." },
-    samsung: { name: "Samsung Internet", keep: "No expiry date that I know of. Kept until you clear it.", lost: "Lost if you clear browsing data or use a Secret mode tab.", clear: "Settings → Delete browsing data → Cookies and site data." },
   };
   const pop = $("#browserPopover");
   let openBrowser = null;
