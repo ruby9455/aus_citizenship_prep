@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Citizenship">
   <title>Citizenship Prep</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇦🇺</text></svg>">
-  <link rel="stylesheet" href="static/styles.css?v=29">
+  <link rel="stylesheet" href="static/styles.css?v=30">
 </head>
 <body>
   <div class="shell">
@@ -32,18 +32,15 @@
       <details class="notice" id="storageNotice" hidden>
         <summary><span>💾 Your progress is saved on this device only</span></summary>
         <div class="notice-body">
-          <p>This app keeps your progress in your browser's <b>local storage</b> (similar to cookies, but it is never sent anywhere). There is no account and no server.</p>
-          <p><b>Valid until:</b> there is no expiry date. In Chrome and Edge it stays until you clear it. It is lost if you clear your browser data, study in a private/incognito/InPrivate window, turn on "clear data when closing", or (rarely) the device runs very low on storage.</p>
-          <p><b>Safari (iPhone, iPad, Mac) is stricter:</b> if you do not open this site for about 7 days of using Safari, Safari may delete it. Adding this page to your Home Screen avoids that.</p>
-          <p><b>Each browser keeps its own copy.</b> Progress made in Chrome will not show in Edge, Safari or Samsung Internet, or on another device. Use Backup (top right) to move it across.</p>
-          <p><b>To clear it:</b> tap the button below, or clear this site's data in your browser:</p>
-          <ul>
-            <li>Chrome: Settings → Privacy → Delete browsing data → Cookies and site data</li>
-            <li>Edge: Settings → Privacy, search, and services → Clear browsing data → Cookies and other site data</li>
-            <li>Samsung Internet: Settings → Delete browsing data → Cookies and site data</li>
-            <li>Safari: Settings → Safari → Advanced → Website Data (remove this site)</li>
-          </ul>
-          <p>Save a backup first if you want to keep your progress.</p>
+          <p>Your progress is kept in your browser's <b>local storage</b> (like cookies, but never sent anywhere). It stays until you clear it, and each browser keeps its own copy. Use Backup (top right) to move it to another browser or device.</p>
+          <p class="notice-label">Tap your browser to see how long it lasts and how to clear it:</p>
+          <div class="browser-row" id="browserRow">
+            <button type="button" class="chip" data-browser="chrome">Chrome</button>
+            <button type="button" class="chip" data-browser="edge">Edge</button>
+            <button type="button" class="chip" data-browser="safari">Safari</button>
+            <button type="button" class="chip" data-browser="samsung">Samsung Internet</button>
+          </div>
+          <div class="popover" id="browserPopover" hidden></div>
           <button class="btn danger" type="button" id="clearProgressBtn">Clear my progress</button>
         </div>
       </details>
@@ -97,6 +94,6 @@
     <p class="lightbox-hint">Tap anywhere to close</p>
   </div>
 
-  <script src="static/app.js?v=29"></script>
+  <script src="static/app.js?v=30"></script>
 </body>
 </html>

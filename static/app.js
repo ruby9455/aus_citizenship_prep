@@ -178,6 +178,30 @@ $("#importFile").addEventListener("change", async (e) => {
 /* ====================================================================== storage notice (static site) */
 if (STATIC) {
   $("#storageNotice").hidden = false;
+  const BROWSERS = {
+    chrome: { name: "Chrome", keep: "No expiry date. Kept until you clear it.", lost: 'Lost if you clear browsing data, use an Incognito tab, or turn on "Clear cookies and site data when you close all windows".', clear: "Settings → Privacy → Delete browsing data → Cookies and site data." },
+    edge: { name: "Edge", keep: "No expiry date. Kept until you clear it.", lost: 'Lost if you clear browsing data, use an InPrivate window, or turn on "Clear browsing data on close" for cookies and site data.', clear: "Settings → Privacy, search, and services → Clear browsing data → Cookies and other site data." },
+    safari: { name: "Safari", keep: "Stricter: if you do not open this site for about 7 days of using Safari, Safari may delete it. Adding this page to your Home Screen avoids that.", lost: "Also lost if you clear website data or use a Private tab.", clear: "Settings → Safari → Advanced → Website Data, then remove this site." },
+    samsung: { name: "Samsung Internet", keep: "No expiry date that I know of. Kept until you clear it.", lost: "Lost if you clear browsing data or use a Secret mode tab.", clear: "Settings → Delete browsing data → Cookies and site data." },
+  };
+  const pop = $("#browserPopover");
+  let openBrowser = null;
+  const closePop = () => {
+    pop.hidden = true; openBrowser = null;
+    document.querySelectorAll("#browserRow .chip").forEach((b) => b.classList.remove("on"));
+  };
+  $("#browserRow").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-browser]");
+    if (!b) return;
+    if (openBrowser === b.dataset.browser) return closePop();
+    closePop();
+    const d = BROWSERS[b.dataset.browser];
+    openBrowser = b.dataset.browser;
+    b.classList.add("on");
+    pop.innerHTML = `<b>${d.name}</b><p><b>How long:</b> ${d.keep}</p><p>${d.lost}</p><p><b>To clear:</b> ${d.clear}</p>`;
+    pop.hidden = false;
+  });
+  document.addEventListener("click", (e) => { if (openBrowser && !e.target.closest("#browserRow, #browserPopover")) closePop(); });
   $("#clearProgressBtn").addEventListener("click", () => {
     if (!confirm("Clear all progress saved in this browser? This cannot be undone.")) return;
     try { localStorage.removeItem(cacheKey()); } catch {}
