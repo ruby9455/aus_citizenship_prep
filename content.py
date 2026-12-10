@@ -321,8 +321,6 @@ IMAGES = {
     "flag-nt": "Northern Territory flag",
     "flag-australia": "Australian National Flag",
     "flag-aboriginal": "Australian Aboriginal Flag",
-    "flag-tsi": "Torres Strait Islander Flag",
-    "coat-of-arms": "Commonwealth Coat of Arms",
     "national-colours": "National colours: green and gold",
     "wattle": "Golden wattle",
     "opal": "Opal",
@@ -334,8 +332,7 @@ IMAGES = {
 
 # flashcard front text -> images shown with the answer
 CARD_IMAGES = {
-    "Who are Australia's first inhabitants?": ["flag-aboriginal", "flag-tsi"],
-    "Where are Torres Strait Islander people from?": ["flag-tsi"],
+    "Who are Australia's first inhabitants?": ["flag-aboriginal"],
     "How many states and mainland territories are there?": ["map"],
     "What is Australia's capital city?": ["map"],
     "Capital of New South Wales?": ["flag-nsw", "map"],
@@ -351,8 +348,6 @@ CARD_IMAGES = {
     "How many points on the Commonwealth Star, and why?": ["flag-australia"],
     "What is the Southern Cross?": ["flag-australia"],
     "Australian Aboriginal Flag – colours and meaning?": ["flag-aboriginal"],
-    "Torres Strait Islander Flag – colours and meaning?": ["flag-tsi"],
-    "Commonwealth Coat of Arms – what's on it?": ["coat-of-arms"],
     "Australia's national flower?": ["wattle"],
     "Australia's national colours?": ["national-colours", "wattle"],
     "Australia's national gemstone?": ["opal"],
@@ -381,9 +376,6 @@ QUESTION_IMAGES = {
     "What does the Commonwealth Star's seven points represent?": ["flag-australia"],
     "What does the yellow circle on the Australian Aboriginal Flag represent?": ["flag-aboriginal"],
     "What does the red half of the Aboriginal Flag represent?": ["flag-aboriginal"],
-    "What colours are on the Torres Strait Islander Flag?": ["flag-tsi"],
-    "What does the blue panel on the Torres Strait Islander Flag represent?": ["flag-tsi"],
-    "Which animals support the shield on the Commonwealth Coat of Arms?": ["coat-of-arms"],
     "What is Australia's national flower?": ["wattle"],
     "What are Australia's national colours?": ["national-colours"],
     "What is Australia's national gemstone?": ["opal"],
@@ -740,6 +732,47 @@ LICENCES = {
     "CC0": "Creative Commons Zero, public domain dedication",
 }
 
+LICENCE_URLS = {
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+}
+
+# Official reference links for symbols whose images require separate permission to reproduce
+LINKS = {
+    "coat-of-arms": (
+        "View the Commonwealth Coat of Arms (pmc.gov.au)",
+        "https://www.pmc.gov.au/honours-and-symbols/commonwealth-coat-arms",
+    ),
+    "flag-tsi": (
+        "View the Torres Strait Islander Flag (pmc.gov.au)",
+        "https://www.pmc.gov.au/honours-and-symbols/australian-national-symbols/australian-flags",
+    ),
+}
+
+CARD_LINKS = {
+    "Commonwealth Coat of Arms – what's on it?": ["coat-of-arms"],
+    "Torres Strait Islander Flag – colours and meaning?": ["flag-tsi"],
+    "Who are Australia's first inhabitants?": ["flag-tsi"],
+    "Where are Torres Strait Islander people from?": ["flag-tsi"],
+}
+
+QUESTION_LINKS = {
+    "Which animals support the shield on the Commonwealth Coat of Arms?": ["coat-of-arms"],
+    "What does the shield on the Commonwealth Coat of Arms represent?": ["coat-of-arms"],
+    "What does the Commonwealth Coat of Arms represent?": ["coat-of-arms"],
+    "What colours are on the Torres Strait Islander Flag?": ["flag-tsi"],
+    "What does the blue panel on the Torres Strait Islander Flag represent?": ["flag-tsi"],
+    "What do the green stripes on the Torres Strait Islander Flag represent?": ["flag-tsi"],
+    "What do the black lines on the Torres Strait Islander Flag represent?": ["flag-tsi"],
+    "What does the white dancer's headdress on the Torres Strait Islander Flag symbolise?": ["flag-tsi"],
+    "What do the points of the white star on the Torres Strait Islander Flag represent?": ["flag-tsi"],
+}
+
 
 # ---------------------------------------------------------------- waters around Australia
 _WATERS = "Where are Bass Strait, the Torres Strait, the Coral Sea and the Great Australian Bight?"
@@ -753,7 +786,7 @@ FLASHCARDS += [
 IMAGES["map-waters"] = "Bass Strait, Torres Strait, Coral Sea and Great Australian Bight"
 CARD_IMAGES |= {
     _WATERS: ["map-waters"],
-    "Where are Torres Strait Islander people from?": ["flag-tsi", "map-waters"],
+    "Where are Torres Strait Islander people from?": ["map-waters"],
     "Capital of Tasmania?": ["flag-tas", *_ICONS["tas"], "map-waters"],
     "Capital of Queensland?": ["flag-qld", *_ICONS["qld"], "map-waters"],
 }

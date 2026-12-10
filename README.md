@@ -68,7 +68,8 @@ Pushing to `main` builds and publishes the site with GitHub Actions (`.github/wo
 
 ## Credits
 
-- Study content: *Australian Citizenship: Our Common Bond*, © Commonwealth of Australia,
-  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Commonwealth Coat of Arms is excluded from that licence.
-- Landmark photos: Wikimedia Commons; photographer and licence for each are in `data/image_credits.json` and on the
-  app's **Photo credits** page.
+- Study content: *Australian Citizenship: Our Common Bond*, © Commonwealth of Australia 2020 (Department of Home Affairs),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Commonwealth Coat of Arms and Torres Strait Islander Flag
+  images are not reproduced here; cards link to the official pages on `pmc.gov.au` instead.
+- Photos (landmarks, opal, Constitution and King Charles III): Wikimedia Commons; photographer and licence for each are
+  in `data/image_credits.json` and on the app's **Photo credits** page.

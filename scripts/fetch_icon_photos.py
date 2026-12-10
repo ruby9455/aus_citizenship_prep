@@ -43,6 +43,9 @@ PHOTOS = {
     "nt-kings-canyon": "Kings_Canyon_NT_view.jpg",
     "act-parliament-house": "Parliament_House_at_dusk,_Canberra_ACT.jpg",
     "act-high-court": "High Court of Australia building, Canberra 03.jpg",
+    "opal": "16.42cts_Lightning_Ridge_black_Opal.JPG",
+    "constitution": "CommonwealthOfAustraliaConstitutionAct-NAA.jpg",
+    "king": "King_Charles_III_(July_2023).jpg",
 }
 
 

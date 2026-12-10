@@ -250,6 +250,12 @@ function figs(images, cls = "") {
       <figcaption>${esc(im.caption)}${im.credit ? `<a class="credit" href="${esc(im.credit.source)}" target="_blank" rel="noopener">Photo: ${esc(im.credit.artist)}</a>` : ""}</figcaption></figure>`).join("")}</div>`;
 }
 
+function refLinks(links) {
+  if (!links?.length) return "";
+  return `<div class="ref-links">${links.map((l) =>
+    `<a class="ref-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>`;
+}
+
 function preload(images) { (images || []).forEach((im) => { new Image().src = im.src; }); }
 
 const progressBar = (n, d) => `<div class="progress"><div style="width:${pct(n, d)}%"></div></div>`;
@@ -382,7 +388,7 @@ VIEWS.cards = () => {
     <div class="flash ${ui.flipped ? "flipped" : ""}" id="flash" data-act="flip">
       <div class="flash-inner">
         <div class="flash-face flash-front"><div class="tag">${esc(shortPart(c.part))}${isKnown ? " · ✓ Got it" : ""}</div><div class="flash-text">${esc(c.front)}</div><div class="tap">Tap to flip</div></div>
-        <div class="flash-face flash-back"><div class="tag">Answer</div>${figs(c.images)}<div class="flash-text">${esc(c.back)}</div><div class="tap swipe-hint">← Again · Got it →</div></div>
+        <div class="flash-face flash-back"><div class="tag">Answer</div>${figs(c.images)}<div class="flash-text">${esc(c.back)}</div>${refLinks(c.links)}<div class="tap swipe-hint">← Again · Got it →</div></div>
       </div>
     </div>
     <div class="action-bar" id="cardCtl">${cardControls()}</div>
@@ -487,7 +493,7 @@ VIEWS.quiz = () => {
       ${Q.answered
         ? `<div class="feedback ${correct ? "ok" : "bad"}">${correct ? "✅ Correct!" : `❌ Not quite. Answer: ${esc(q.answer)}`}
             ${q.explanation ? `<div class="explain">${esc(q.explanation)}</div>` : ""}</div>
-           ${figs(q.images, "quiz-figs")}`
+           ${figs(q.images, "quiz-figs")}${refLinks(q.links)}`
         : ""}
     </div>
     <div class="action-bar">${Q.answered
@@ -542,9 +548,14 @@ VIEWS.test = () => {
 
 /* ---------- study material ---------- */
 function creditsHtml() {
-  return `<p class="muted small">Flags, symbols, the map and Parliament photos are from <i>Australian Citizenship: Our Common Bond</i>
-      (Commonwealth of Australia, Creative Commons Attribution 4.0 (CC BY 4.0); the Coat of Arms is excluded). Landmark photos are from Wikimedia Commons:</p>
-      <ul>${C.credits.map((c) => `<li><a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.caption)}</a> — ${esc(c.artist)} · ${esc(c.license)}</li>`).join("")}</ul>`;
+  return `<p class="muted small">National and state flags (excluding the Torres Strait Islander Flag), wattle, the map (waterway labels added on the waters map) and Parliament chamber photos are from <i>Australian Citizenship: Our Common Bond</i>
+      (© Commonwealth of Australia 2020, Department of Home Affairs, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 (CC BY 4.0)</a>; the Coat of Arms is excluded and linked on pmc.gov.au instead). Landmark, opal, Constitution and King Charles III photos are from Wikimedia Commons:</p>
+      <ul>${C.credits.map((c) => {
+        const lic = c.licenseUrl
+          ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>`
+          : esc(c.license);
+        return `<li><a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.caption)}</a> — ${esc(c.artist)} · ${lic}</li>`;
+      }).join("")}</ul>`;
 }
 $("#creditsBtn").addEventListener("click", () => {
   if (!C) return;

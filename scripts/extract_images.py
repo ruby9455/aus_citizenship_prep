@@ -25,13 +25,8 @@ IMAGES = {
     "flag-nt": (13, 97),
     "flag-australia": (16, 112),
     "flag-aboriginal": (16, 114),
-    "flag-tsi": (16, 116),
-    "coat-of-arms": (17, 123),
     "national-colours": (17, pymupdf.Rect(315, 524, 530, 594)),
     "wattle": (17, 132),
-    "opal": (17, 134),
-    "constitution": (27, 175),
-    "king": (28, 180),
     "house-of-reps": (30, 186),
     "senate": (30, 188),
 }

@@ -16,8 +16,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from content import (
-    ABBREVIATIONS, CARD_IMAGES, DECK_QUESTIONS, DECKS, DISPLAY_REPLACEMENTS, FLASHCARDS, IMAGES, LICENCES,
-    LAST_UPDATED, NO_EXPAND, P4, PARTS, QUESTION_IMAGES, QUESTIONS,
+    ABBREVIATIONS, CARD_IMAGES, CARD_LINKS, DECK_QUESTIONS, DECKS, DISPLAY_REPLACEMENTS, FLASHCARDS, IMAGES,
+    LAST_UPDATED, LICENCE_URLS, LICENCES, LINKS, NO_EXPAND, P4, PARTS, QUESTION_IMAGES, QUESTION_LINKS, QUESTIONS,
 )
 
 ROOT = Path(__file__).parent
@@ -42,6 +42,11 @@ def _check_images() -> None:
             assert text in known, f"CARD/QUESTION_IMAGES: no {kind} with text {text!r}"
             for k in keys:
                 assert k in IMAGES and (ROOT / "static" / "img" / f"{k}.jpg").exists(), f"missing image {k!r}"
+    for mapping, known, kind in ((CARD_LINKS, fronts, "flashcard"), (QUESTION_LINKS, texts, "question")):
+        for text, keys in mapping.items():
+            assert text in known, f"CARD/QUESTION_LINKS: no {kind} with text {text!r}"
+            for k in keys:
+                assert k in LINKS, f"missing link {k!r}"
 
 
 _check_images()
@@ -54,9 +59,13 @@ def _imgs(keys: list[str]) -> list[dict]:
     return [{"src": f"static/img/{k}.jpg", "caption": expand(IMAGES[k]), "credit": _credit(k)} for k in keys]
 
 
+def _links(keys: list[str]) -> list[dict]:
+    return [{"label": LINKS[k][0], "href": LINKS[k][1]} for k in keys]
+
+
 def _credit(k: str) -> dict | None:
     c = CREDITS.get(k)
-    return c and {**c, "license": licence(c["license"])}
+    return c and {**c, "license": licence(c["license"]), "licenseUrl": LICENCE_URLS.get(c["license"], "")}
 
 
 # longest first so "MPs" wins over "MP"
@@ -108,12 +117,14 @@ CONTENT = {
     "valuesPart": P4,
     # IDs and image/deck lookups use the original wording; what's displayed is expand()-ed
     "flashcards": [
-        {"id": _id(p, f), "part": p, "front": expand(f), "back": expand(b), "images": _imgs(CARD_IMAGES.get(f, []))}
+        {"id": _id(p, f), "part": p, "front": expand(f), "back": expand(b), "images": _imgs(CARD_IMAGES.get(f, [])),
+         "links": _links(CARD_LINKS.get(f, []))}
         for p, f, b in FLASHCARDS
     ],
     "questions": [
         {"id": _id(p, q), "part": p, "text": expand(q), "options": [expand(x) for x in o], "answer": expand(o[0]),
-         "explanation": expand(e), "images": _imgs(QUESTION_IMAGES.get(q, []))}
+         "explanation": expand(e), "images": _imgs(QUESTION_IMAGES.get(q, [])),
+         "links": _links(QUESTION_LINKS.get(q, []))}
         for p, q, o, e in QUESTIONS
     ],
     "materials": [{"key": k, "title": t} for k, (t, _) in MATERIALS.items()],

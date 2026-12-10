@@ -93,5 +93,20 @@
   "artist": "Chris Olszewski",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:High_Court_of_Australia_building,_Canberra_03.jpg"
+ },
+ "opal": {
+  "artist": "Daniel Mekis",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:16.42cts_Lightning_Ridge_black_Opal.JPG"
+ },
+ "constitution": {
+  "artist": "National Archives of Australia",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:CommonwealthOfAustraliaConstitutionAct-NAA.jpg"
+ },
+ "king": {
+  "artist": "White House",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:King_Charles_III_(July_2023).jpg"
  }
 }
