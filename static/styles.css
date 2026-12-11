@@ -370,6 +370,22 @@ mark { background: var(--gold); color: #1b1f1c; border-radius: 3px; padding: 0 2
   font-size: .75rem; line-height: 1.5; color: var(--muted); text-align: center;
 }
 .site-footer a { color: inherit; }
+.footer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 12px; }
+.footer-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+  background: var(--surface); color: var(--text) !important; border: 1px solid var(--border);
+  text-decoration: none; cursor: pointer; font-family: inherit;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.footer-pill:hover { border-color: var(--green); }
+.footer-pill:active { transform: scale(.97); }
+.footer-pill.liked { background: var(--ok-bg); border-color: var(--green); color: var(--green) !important; }
+.like-count { font-variant-numeric: tabular-nums; opacity: .8; }
+.like-count::before { content: "· "; }
+.report-row { margin-top: 10px; text-align: right; }
+.report-link { font-size: .76rem; color: var(--muted); text-decoration: none; }
+.report-link:hover { text-decoration: underline; }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .credits-card { max-width: 560px; max-height: 85vh; overflow: auto; }
 .credits-card ul { padding-left: 18px; font-size: .85rem; }

@@ -31,6 +31,16 @@ const partName = (p) => p.split(" – ")[1] || p;
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pct = (n, d) => (d ? Math.round((100 * n) / d) : 0);
 const LETTERS = "ABCDEFGH";
+const FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfi_4-W55fOQBVIhaoxxjo6CtEp1O6Tlemz5blBObnH16mAEA/viewform";
+const LIKES_API_URL = "https://script.google.com/macros/s/AKfycbyfOdb2IeWS3aepYClQmvQTZoAOmwu52ynm_1KipUlqcttvmXOuus4MOtF36TqcH_sc/exec";
+function reportQuestionUrl(text) {
+  const p = new URLSearchParams({
+    usp: "pp_url",
+    "entry.1313967676": "Question or answer mistake",
+    "entry.255337097": text,
+  });
+  return `${FEEDBACK_FORM_URL}?${p.toString()}`;
+}
 
 const freshProgress = () => ({ v: 1, cards: {}, qstats: {}, tests: [], quiz: null, test: null, cardParts: null, cardOrder: [] });
 
@@ -493,7 +503,7 @@ VIEWS.quiz = () => {
       ${Q.answered
         ? `<div class="feedback ${correct ? "ok" : "bad"}">${correct ? "✅ Correct!" : `❌ Not quite. Answer: ${esc(q.answer)}`}
             ${q.explanation ? `<div class="explain">${esc(q.explanation)}</div>` : ""}</div>
-           ${figs(q.images, "quiz-figs")}${refLinks(q.links)}`
+           ${figs(q.images, "quiz-figs")}${refLinks(q.links)}<div class="report-row"><a class="report-link" href="${esc(reportQuestionUrl("Quiz: " + q.text))}" target="_blank" rel="noopener">Report an issue with this question ↗</a></div>`
         : ""}
     </div>
     <div class="action-bar">${Q.answered
@@ -804,4 +814,51 @@ function render() {
   $("#profileName").textContent = profile;
   await loadProgress();
   render();
+})();
+
+/* ====================================================================== helpful / thumbs-up */
+(function initLikes() {
+  const btn = $("#likeBtn");
+  const lbl = $("#likeLbl");
+  const cnt = $("#likeCount");
+  if (!btn || !LIKES_API_URL) return;
+  let liked = false;
+  try { liked = localStorage.getItem("citizenship:liked") === "1"; } catch {}
+  let count = null;
+  let busy = false;
+
+  const paint = () => {
+    btn.classList.toggle("liked", liked);
+    btn.setAttribute("aria-pressed", liked ? "true" : "false");
+    lbl.textContent = liked ? "Thanks!" : "Helpful";
+    if (typeof count === "number" && count > 0) {
+      cnt.textContent = String(count);
+      cnt.hidden = false;
+    } else {
+      cnt.hidden = true;
+    }
+  };
+  paint();
+
+  fetch(LIKES_API_URL)
+    .then((r) => r.ok ? r.json() : null)
+    .then((d) => { if (d && typeof d.count === "number") { count = d.count; paint(); } })
+    .catch(() => {});
+
+  btn.addEventListener("click", async () => {
+    if (busy) return;
+    busy = true;
+    const next = !liked;
+    liked = next;
+    if (typeof count === "number") count = Math.max(0, count + (next ? 1 : -1));
+    try { localStorage.setItem("citizenship:liked", next ? "1" : "0"); } catch {}
+    paint();
+    try {
+      const r = await fetch(`${LIKES_API_URL}?action=${next ? "like" : "unlike"}`);
+      const d = r.ok ? await r.json() : null;
+      if (d && typeof d.count === "number") { count = d.count; paint(); }
+    } catch {} finally {
+      busy = false;
+    }
+  });
 })();

@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Citizenship">
   <title>Citizenship Prep</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇦🇺</text></svg>">
-  <link rel="stylesheet" href="static/styles.css?v=32">
+  <link rel="stylesheet" href="static/styles.css?v=33">
 </head>
 <body>
   <div class="shell">
@@ -32,7 +32,7 @@
       <details class="notice" id="storageNotice" hidden>
         <summary><span>💾 Your progress is saved on this device only</span></summary>
         <div class="notice-body">
-          <p>Your progress is kept in your browser's <b>local storage</b> (like cookies, but never sent anywhere). It stays until you clear it, and each browser keeps its own copy. Use Backup (top right) to move it to another browser or device.</p>
+          <p>Your study progress is kept in your browser's <b>local storage</b> (like cookies, and never sent anywhere — only tapping Helpful or submitting Feedback sends anything). It stays until you clear it, and each browser keeps its own copy. Use Backup (top right) to move it to another browser or device.</p>
           <p class="notice-label">Tap your browser to see how long it lasts and how to clear it (other browsers: look for “clear site data” in their settings):</p>
           <div class="browser-row" id="browserRow">
             <button type="button" class="chip" data-browser="chrome">Chrome</button>
@@ -45,6 +45,10 @@
       </details>
       <main id="view" class="view"></main>
       <footer class="site-footer">
+        <div class="footer-actions">
+          <button type="button" class="footer-pill" id="likeBtn" aria-pressed="false">👍 <span id="likeLbl">Helpful</span><span class="like-count" id="likeCount" hidden></span></button>
+          <a class="footer-pill" id="feedbackBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfi_4-W55fOQBVIhaoxxjo6CtEp1O6Tlemz5blBObnH16mAEA/viewform" target="_blank" rel="noopener">💬 Feedback</a>
+        </div>
         Study content from <a href="https://immi.homeaffairs.gov.au/citizenship/test-and-interview/prepare-for-test" target="_blank" rel="noopener"><i>Australian Citizenship: Our Common Bond</i></a>
         © Commonwealth of Australia 2020 (Department of Home Affairs), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
         Other photos from Wikimedia Commons. <button type="button" class="linklike" id="creditsBtn">Photo credits</button>
@@ -93,6 +97,6 @@
     <p class="lightbox-hint">Tap anywhere to close</p>
   </div>
 
-  <script src="static/app.js?v=32"></script>
+  <script src="static/app.js?v=33"></script>
 </body>
 </html>
